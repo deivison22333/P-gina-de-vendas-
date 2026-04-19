@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pack de Design Profissional | O Segredo das Artes que Vendem</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --black: #000000;
+            --dark-grey: #0a0a0a;
+            --white: #ffffff;
+            --purple-main: #6A00FF;
+            --purple-light: #9D4EDD;
+            --gradient: linear-gradient(135deg, #6A00FF 0%, #9D4EDD 100%);
+            --glow: 0 0 25px rgba(106, 0, 255, 0.5);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--black); color: var(--white); line-height: 1.6; overflow-x: hidden; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+        
+        /* Botões */
+        .btn {
+            display: inline-block;
+            padding: 20px 40px;
+            background: var(--gradient);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            box-shadow: var(--glow);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 0 40px rgba(157, 78, 221, 0.7);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at 50% 50%, rgba(106, 0, 255, 0.2) 0%, rgba(0, 0, 0, 1) 70%);
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -2px;
+            font-weight: 800;
+        }
+
+        .hero-content span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(157, 78, 221, 0.3));
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #a0a0a0;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+        }
+
+        /* Seções */
+        section { padding: 120px 0; }
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 4rem;
+            background: linear-gradient(to bottom, #fff, #888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Problema */
+        .grid-problem { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .card-problem {
+            background: #0d0d0d;
+            padding: 2.5rem;
+            border-radius: 24px;
+            border: 1px solid #1a1a1a;
+            transition: var(--transition);
+        }
+        .card-problem:hover { border-color: var(--purple-main); background: #111; }
+        .card-problem i { color: #ff4d4d; margin-bottom: 1.5rem; }
+
+        /* O que vem no Pack */
+        .pack-include { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .include-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            background: rgba(255,255,255,0.03);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid #1a1a1a;
+        }
+        .include-item i { color: var(--purple-light); }
+
+        /* Oferta Card */
+        .offer-card {
+            background: #050505;
+            border: 2px solid var(--purple-main);
+            max-width: 550px;
+            margin: 0 auto;
+            padding: 4rem 3rem;
+            border-radius: 40px;
+            text-align: center;
+            position: relative;
+            box-shadow: var(--glow);
+        }
+        .old-price { text-decoration: line-through; color: #666; font-size: 1.3rem; }
+        .new-price { font-size: 5rem; font-weight: 800; margin: 0.5rem 0; color: #fff; }
+        .new-price span { font-size: 1.5rem; vertical-align: super; margin-right: 5px; }
+
+        /* FAQ */
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        .faq-item { margin-bottom: 1rem; background: #0d0d0d; border-radius: 15px; padding: 1.5rem; border: 1px solid #1a1a1a; }
+        .faq-item h4 { color: var(--purple-light); margin-bottom: 0.5rem; }
+
+        /* WhatsApp Flutuante */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            background: #25d366;
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+            transition: var(--transition);
+            animation: pulse 2s infinite;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); background: #20ba5a; }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* Animações Scroll */
+        [data-aos] { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .visible { opacity: 1 !important; transform: translateY(0) !important; }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 3rem; }
+            .offer-card { padding: 2.5rem 1.5rem; }
+            .new-price { font-size: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- WHATSAPP FLUTUANTE -->
+    <a href="https://wa.me/5528999089721?text=Olá!+Vi+seu+site+e+tenho+uma+dúvida+sobre+o+Pack+de+Design." class="whatsapp-float" target="_blank">
+        <i data-lucide="message-circle" style="width: 35px; height: 35px;"></i>
+    </a>
+
+    <!-- 1. HERO -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1 data-aos>Suas Artes Mais <span>Profissionais</span> e Lucrativas.</h1>
+            <p data-aos>Pare de perder horas tentando criar artes feias. Tenha acesso ao Pack de Design que os grandes players usam para vender todos os dias.</p>
+            <a href="https://wa.me/5528999089721?text=Olá!+Vim+pelo+site+e+quero+garantir+meu+Pack+de+Design+Profissional+agora." class="btn" data-aos>QUERO MEU ACESSO IMEDIATO</a>
+            <div style="margin-top: 30px; color: #555; font-weight: 600;" data-aos>
+                🔥 127 pessoas compraram nas últimas 2 horas
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. PROBLEMA -->
+    <section style="background: var(--dark-grey);">
+        <div class="container">
+            <h2 class="section-title" data-aos>Por que você ainda não está vendendo como gostaria?</h2>
+            <div class="grid-problem">
+                <div class="card-problem" data-aos>
+                    <i data-lucide="alert-triangle"></i>
+                    <h4>Amadorismo</h4>
+                    <p>Clientes não confiam em quem tem redes sociais com artes mal feitas.</p>
+                </div>
+                <div class="card-problem" data-aos>
+                    <i data-lucide="timer"></i>
+                    <h4>Perda de Tempo</h4>
+                    <p>Você passa o dia no Canva e no fim o resultado fica genérico.</p>
+                </div>
+                <div class="card-problem" data-aos>
+                    <i data-lucide="trending-down"></i>
+                    <h4>Baixo Retorno</h4>
+                    <p>Seus anúncios são ignorados porque não chamam a atenção visual.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SOLUÇÃO -->
+    <section>
+        <div class="container">
+            <h2 class="section-title" data-aos>O que você vai receber hoje</h2>
+            <div class="pack-include">
+                <div class="include-item" data-aos>
+                    <i data-lucide="check-circle-2"></i>
+                    <div>
+                        <h4>+500 Templates Editáveis</h4>
+                        <p>Stories, Feeds e Banners prontos para usar.</p>
+                    </div>
+                </div>
+                <div class="include-item" data-aos>
+                    <i data-lucide="zap"></i>
+                    <div>
+                        <h4>Artes de Alta Conversão</h4>
+                        <p>Criadas para prender a atenção e gerar vendas.</p>
+                    </div>
+                </div>
+                <div class="include-item" data-aos>
+                    <i data-lucide="download-cloud"></i>
+                    <div>
+                        <h4>Bônus: Elementos 3D</h4>
+                        <p>Dê um toque moderno e premium aos seus projetos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. OFERTA -->
+    <section id="oferta" style="background: radial-gradient(circle at center, #110022 0%, #000 100%);">
+        <div class="container">
+            <div class="offer-card" data-aos>
+                <div style="background: #ff0055; color: #fff; padding: 5px 15px; border-radius: 5px; font-weight: bold; display: inline-block; margin-bottom: 1.5rem; font-size: 0.8rem; animation: pulse 1s infinite;">
+                    PROMOÇÃO POR TEMPO LIMITADO
+                </div>
+                <p class="old-price">De R$ 197,00 por apenas</p>
+                <div class="new-price"><span>R$</span>47</div>
+                <p style="color: #888; margin-bottom: 2.5rem;">Pagamento único. Acesso vitalício para você!</p>
+                
+                <a href="https://wa.me/5528999089721?text=Quero+aproveitar+a+oferta+especial+de+R$47+do+Pack+de+Design+e+fazer+o+PIX!" class="btn" style="width: 100%;">QUERO O PACK VIA PIX AGORA</a>
+                
+                <div style="margin-top: 2rem; display: flex; align-items: center; justify-content: center; gap: 10px; color: #555;">
+                    <i data-lucide="shield-check" style="width: 18px;"></i>
+                    <span style="font-size: 0.9rem;">Compra 100% Segura e Garantida</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. FAQ -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Perguntas Frequentes</h2>
+            <div class="faq-container">
+                <div class="faq-item" data-aos>
+                    <h4>Como eu recebo o produto?</h4>
+                    <p>Assim que você me enviar o comprovante no WhatsApp, eu te libero o link de acesso imediato.</p>
+                </div>
+                <div class="faq-item" data-aos>
+                    <h4>Preciso ter computador?</h4>
+                    <p>Não! Você pode editar a maioria das artes diretamente pelo seu celular no Canva gratuito.</p>
+                </div>
+                <div class="faq-item" data-aos>
+                    <h4>O acesso expira?</h4>
+                    <p>Não. O acesso é seu para sempre, incluindo todas as atualizações que eu fizer no pack.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container" style="text-align: center; color: #444; padding: 40px 0;">
+            <p>&copy; 2024 Pack Design Pro - Todos os direitos reservados.</p>
+            <p style="font-size: 0.8rem; margin-top: 10px;">CNPJ: 00.000.000/0001-00 | Suporte via WhatsApp</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Observer para animações ao rolar
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('[data-aos]').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
